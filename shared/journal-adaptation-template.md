@@ -6,12 +6,16 @@
 - Audience:
 - Hard constraints (word/page, figures, references, supplements):
 - Policy constraints (reporting, ethics, declarations):
+- Structured abstract requirement (yes/no + heading format):
+- Supplement policy and dependence tolerance:
 
 ## Current package profile
 - Current manuscript scope:
 - Current section balance:
 - Current artifact count:
 - Current risk areas:
+- Current reliance on supplement-only evidence:
+- Current domain-assumption load (unstated specialized assumptions):
 
 ## Adaptation delta matrix
 | Component | Current state | Venue expectation | Required change | Priority |
@@ -23,9 +27,16 @@
 3. Compliance and formatting revisions.
 4. Final verification pass.
 
-## Readiness checks
+## Venue-aware readiness checks
 - Scope and contribution fit venue expectations.
 - Methods/results depth is calibrated for venue audience.
-- Compliance statements are complete.
+- Structured abstract format and word target are met.
+- Word/page/figure limits are met without hiding core evidence in supplements.
+- Declarations (ethics/conflicts/data/code) are complete for venue policy.
+- Manuscript framing matches likely venue readership assumptions.
+- Unstated domain assumptions are surfaced and either explained or removed.
 - No high-risk mismatch remains unresolved.
 
+## Submission risk register
+| Risk ID | Category | Severity | Component | Mitigation action | Status |
+|---|---|---|---|---|---|

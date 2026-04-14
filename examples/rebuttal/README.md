@@ -28,3 +28,7 @@ Turn reviewer critiques into a structured revision cycle and a traceable respons
 - missing response to low-visibility reviewer comments,
 - “addressed” claims not traceable to manuscript changes,
 - unresolved vulnerabilities carried into resubmission.
+
+## Worked mini-case
+
+- `worked-mini-case.md` demonstrates comment -> action -> rebuttal -> readiness risk gating.

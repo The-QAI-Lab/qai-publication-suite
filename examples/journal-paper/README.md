@@ -36,3 +36,6 @@ Move from validated research outputs to a submission-ready journal package with 
 - weak limitation-to-conclusion linkage,
 - figure/text inconsistency near final submission.
 
+## Worked mini-case
+
+- `worked-mini-case.md` demonstrates claim/evidence handoffs from methods -> results -> discussion -> abstract -> QA.

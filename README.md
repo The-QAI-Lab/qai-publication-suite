@@ -9,7 +9,7 @@ This suite is intentionally narrow in scope:
 
 - **`qai-research-core`**: research reasoning and evidential logic (question structure, inference discipline, uncertainty handling).
 - **`qai-research-domains`**: discipline-specific constraints (field reporting norms, methodological standards, venue/domain policy details).
-- **`qai-publication-suite`**: communication execution (how research outputs become publication artifacts).
+- **`qai-publication-suite`**: communication execution (how research outputs become publication artifacts and audited submission packages).
 
 ### What this repository does
 
@@ -24,6 +24,19 @@ This suite is intentionally narrow in scope:
 1. It does not infer scientific conclusions from raw data.
 2. It does not replace domain-specific methodological adjudication.
 3. It does not provide generic writing-assistant advice detached from research evidence.
+
+## Shared contract layer (trace continuity)
+
+The `shared/` directory now includes structured interoperability templates:
+
+- `claim-block-template.md`
+- `evidence-block-template.md`
+- `revision-action-template.md`
+- `submission-risk-template.md`
+- `traceability-template.md`
+- `publication-contracts.schema.json` (canonical machine-readable contract schema)
+
+These templates standardize claim, evidence, revision, and risk objects so module outputs can be reused downstream without manual remapping.
 
 ## Who this is for
 
@@ -78,7 +91,12 @@ Each module is an operational publication component with:
 - examples for student/STEM/QAI-style contexts,
 - behavioral tests for rigor (not software unit tests).
 
-Modules are designed to be composable: upstream module outputs should be usable by downstream modules with minimal reinterpretation.
+Modules are designed to be composable: upstream module outputs should be usable by downstream modules with minimal reinterpretation, using the shared contract layer.
+
+## Worked mini-cases
+
+- `examples/journal-paper/worked-mini-case.md` demonstrates claim/evidence handoffs through manuscript synthesis and final QA.
+- `examples/rebuttal/worked-mini-case.md` demonstrates reviewer comment -> revision action -> rebuttal -> readiness risk flow.
 
 ## Artifact classes supported
 
@@ -90,21 +108,21 @@ Modules are designed to be composable: upstream module outputs should be usable 
 - Rebuttals and revision memos
 - Posters and talk outlines
 - Submission cover letters
-- Submission readiness QA reports
+- Submission readiness QA reports and risk registers
 
 ## Repository map
 
 - `modules/` — publication workflow modules
-- `shared/` — reusable templates and execution forms
+- `shared/` — reusable templates, interoperability contracts, and execution forms
 - `examples/` — end-to-end publication workflow examples
 - `SUITE_INDEX.md` — operational module matrix and dependency mapping
 - `CONTRIBUTING.md` — quality standards for module evolution
 
 ## Evolution priorities
 
-1. Expand cross-module I/O contracts and traceability schemas.
-2. Strengthen venue-specific adaptation profiles.
-3. Improve reviewer-risk diagnostics and rebuttal trace systems.
-4. Add real-world publication case playbooks.
+1. Tighten cross-module claim/evidence ID continuity checks.
+2. Strengthen venue-specific adaptation and readiness profiles.
+3. Expand reviewer-risk diagnostics and rebuttal trace systems.
+4. Add more real-world publication case playbooks.
 
 All evolution must preserve boundaries with `qai-research-core` and `qai-research-domains`.

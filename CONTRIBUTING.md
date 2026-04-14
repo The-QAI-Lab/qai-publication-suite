@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions must improve this repository as a publication execution framework, not a generic writing toolkit.
+Contributions must improve this repository as an auditable publication execution framework, not a generic writing toolkit.
 
 ## Contribution scope
 
@@ -29,6 +29,20 @@ modules/<module-name>/
   tests.md
 ```
 
+## Required shared contract usage
+
+Module changes that introduce or transform claims, evidence, revision actions, or readiness risks must use:
+
+- `shared/claim-block-template.md`
+- `shared/evidence-block-template.md`
+- `shared/revision-action-template.md`
+- `shared/submission-risk-template.md`
+- `shared/traceability-template.md`
+- `shared/publication-contracts.schema.json`
+
+If a module output cannot be traced through these contracts, it is not merge-ready.
+Contract-shaped data should validate against the canonical schema before merge.
+
 ## Quality requirements for module changes
 
 ### 1) Input/output contract discipline
@@ -43,7 +57,8 @@ Each module must define:
 Each module must explicitly handle:
 - claim calibration (supported vs unsupported),
 - evidence anchoring (where each major claim comes from),
-- interpretation boundaries.
+- interpretation boundaries,
+- ID stability across module handoffs.
 
 ### 3) Publication realism
 
@@ -59,7 +74,8 @@ Every module must document realistic failure modes and detection checks, includi
 - overclaiming,
 - unsupported summary statements,
 - misalignment across text/figures/tables,
-- non-compliance with venue requirements.
+- non-compliance with venue requirements,
+- broken trace continuity across artifacts.
 
 ## Standards for `examples.md`
 
@@ -80,11 +96,11 @@ Each example must include:
 Tests should verify:
 
 1. structured and operational output quality,
-2. evidence traceability,
+2. evidence traceability and claim ID continuity,
 3. claim calibration and overclaim prevention,
 4. handling of ambiguity and incomplete inputs,
 5. downstream usability by other modules,
-6. publication-convention alignment.
+6. publication-convention and venue-readiness alignment.
 
 ## Review checklist for pull requests
 
@@ -92,6 +108,7 @@ Before merge, confirm:
 
 1. Boundaries with `qai-research-core` and `qai-research-domains` remain explicit.
 2. Module contracts are clear and interoperable.
-3. Examples are realistic and non-toy.
-4. Tests are behavioral and publication-rigor focused.
-5. Tone remains serious, academic, and operational.
+3. Shared contract templates are applied where required.
+4. Examples are realistic and non-toy.
+5. Tests are behavioral and publication-rigor focused.
+6. Tone remains serious, academic, and operational.

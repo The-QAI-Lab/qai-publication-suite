@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qai-lab.org/schemas/qai-publication-suite/publication-contracts.schema.json",
+  "title": "QAI Publication Suite Contracts",
+  "description": "Canonical machine-readable contracts for cross-module traceability and submission QA.",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/ClaimBlock" },
+    { "$ref": "#/$defs/EvidenceBlock" },
+    { "$ref": "#/$defs/RevisionAction" },
+    { "$ref": "#/$defs/SubmissionRisk" },
+    { "$ref": "#/$defs/TraceabilityRow" }
+  ],
+  "$defs": {
+    "ClaimType": {
+      "type": "string",
+      "enum": ["result", "interpretation", "implication", "limitation"]
+    },
+    "Severity": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "Status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "done", "blocked"]
+    },
+    "RiskStatus": {
+      "type": "string",
+      "enum": ["open", "mitigating", "resolved", "accepted_with_rationale"]
+    },
+    "EvidenceSourceType": {
+      "type": "string",
+      "enum": ["result", "table", "figure", "citation", "reviewer_comment"]
+    },
+    "RiskCategory": {
+      "type": "string",
+      "enum": [
+        "claim_support",
+        "artifact_alignment",
+        "venue_fit",
+        "compliance",
+        "rebuttal_trace",
+        "limitation_visibility",
+        "supplement_dependence"
+      ]
+    },
+    "ClaimBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "claim_statement",
+        "claim_type",
+        "evidence_source",
+        "allowed_strength_language",
+        "boundary_note",
+        "downstream_consumers"
+      ],
+      "properties": {
+        "claim_id": { "type": "string", "minLength": 1 },
+        "claim_statement": { "type": "string", "minLength": 1 },
+        "claim_type": { "$ref": "#/$defs/ClaimType" },
+        "evidence_source": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "allowed_strength_language": { "type": "string", "minLength": 1 },
+        "boundary_note": { "type": "string", "minLength": 1 },
+        "downstream_consumers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "EvidenceBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_type",
+        "source_location",
+        "evidence_summary",
+        "confidence_uncertainty_note",
+        "limitations_note"
+      ],
+      "properties": {
+        "evidence_id": { "type": "string", "minLength": 1 },
+        "source_type": { "$ref": "#/$defs/EvidenceSourceType" },
+        "source_location": { "type": "string", "minLength": 1 },
+        "evidence_summary": { "type": "string", "minLength": 1 },
+        "confidence_uncertainty_note": { "type": "string", "minLength": 1 },
+        "limitations_note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "RevisionAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issue_id",
+        "source",
+        "severity",
+        "required_action",
+        "manuscript_location",
+        "owner_status",
+        "verification_note"
+      ],
+      "properties": {
+        "issue_id": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "severity": { "$ref": "#/$defs/Severity" },
+        "required_action": { "type": "string", "minLength": 1 },
+        "manuscript_location": { "type": "string", "minLength": 1 },
+        "owner_status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["owner", "status"],
+          "properties": {
+            "owner": { "type": "string", "minLength": 1 },
+            "status": { "$ref": "#/$defs/Status" }
+          }
+        },
+        "verification_note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "SubmissionRisk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk_id",
+        "category",
+        "severity",
+        "artifact_affected",
+        "reason",
+        "mitigation",
+        "status"
+      ],
+      "properties": {
+        "risk_id": { "type": "string", "minLength": 1 },
+        "category": { "$ref": "#/$defs/RiskCategory" },
+        "severity": { "$ref": "#/$defs/Severity" },
+        "artifact_affected": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "mitigation": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/$defs/RiskStatus" }
+      }
+    },
+    "TraceabilityRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_claim",
+        "upstream_source",
+        "supporting_evidence",
+        "downstream_artifact_reuse",
+        "unresolved_gap"
+      ],
+      "properties": {
+        "artifact_claim": { "type": "string", "minLength": 1 },
+        "upstream_source": { "type": "string", "minLength": 1 },
+        "supporting_evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "downstream_artifact_reuse": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "unresolved_gap": { "type": "string" }
+      }
+    }
+  }
+}
