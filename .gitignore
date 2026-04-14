@@ -1,0 +1,68 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors/IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs and temp
+*.log
+tmp/
+temp/
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Archives and exports
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.csv
+*.tsv
+
+# Research and manuscript artifacts
+artifacts/
+exports/
+build/
+dist/
+out/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.lof
+*.lot
+*.toc
+*.bcf
+*.run.xml
+*.nav
+*.snm
+
+# Binary media often generated during preparation
+*.pptx
+*.key
+*.ai
+
+# Local environment
+.env
+.env.*
